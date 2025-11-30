@@ -1,8 +1,10 @@
 :root {
     --bg-dark: #0f172a;
     --bg-panel: #1e293b;
-    --primary: #10b981; /* Emerald Green */
-    --accent: #3b82f6; /* Blue */
+    --primary: #10b981;
+    /* Emerald Green */
+    --accent: #3b82f6;
+    /* Blue */
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
     --danger: #ef4444;
@@ -18,8 +20,9 @@ body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-dark);
     color: var(--text-main);
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .app-container {
@@ -68,7 +71,10 @@ body {
     font-style: italic;
 }
 
-.controls select, .controls button, .modal input, .modal select {
+.controls select,
+.controls button,
+.modal input,
+.modal select {
     width: 100%;
     padding: 10px;
     margin-top: 10px;
@@ -156,20 +162,27 @@ header {
     font-weight: 800;
 }
 
-.value.good { color: var(--primary); }
+.value.good {
+    color: var(--primary);
+}
 
 /* Modal */
 .modal {
     position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.7);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
 }
 
-.modal.hidden { display: none; }
+.modal.hidden {
+    display: none;
+}
 
 .modal-content {
     background: var(--bg-panel);
@@ -189,4 +202,105 @@ header {
     border: none;
     color: white;
     cursor: pointer;
+}
+
+/* Demo Mode Controls */
+.demo-controls {
+    margin-top: auto;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+    margin-top: 10px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #475569;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: var(--primary);
+}
+
+input:checked+.slider:before {
+    transform: translateX(26px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        overflow: auto;
+        /* Allow scrolling on mobile */
+        height: auto;
+    }
+
+    .app-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #334155;
+        padding: 15px;
+    }
+
+    .main-content {
+        padding: 15px;
+        height: auto;
+    }
+
+    .chart-container {
+        height: 300px;
+        /* Fixed height for chart on mobile */
+        min-height: 300px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        /* Stack stats */
+        height: auto;
+    }
+
+    .stat-card {
+        margin-bottom: 10px;
+    }
 }

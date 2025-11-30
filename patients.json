@@ -1,3 +1,11 @@
 {
-    "patients": []
+    "patients": [
+        {
+            "id": 1,
+            "name": "Test1 NORMAL",
+            "age": "12",
+            "gender": "Male",
+            "history": []
+        }
+    ]
 }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" href="/static/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="app-container">
         <!-- Sidebar -->
@@ -33,6 +35,25 @@
                 <button id="btn-new-patient" class="btn-primary">+ New Patient</button>
             </div>
 
+            <div class="controls demo-controls">
+                <h3>Demo Mode</h3>
+                <label class="switch">
+                    <input type="checkbox" id="demo-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <div id="wave-selector" class="hidden">
+                    <label>Wave Type:</label>
+                    <select id="wave-type">
+                        <option value="Normal">Normal Sinus Rhythm</option>
+                        <option value="Tachycardia">Tachycardia (>100 BPM)</option>
+                        <option value="Bradycardia">Bradycardia (<60 BPM)</option>
+                        <option value="AFib">Atrial Fibrillation (AFib)</option>
+                        <option value="PVC">Arrhythmia (PVC)</option>
+                        <option value="Noise">Noise / Artifact</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="prediction-box">
                 <h3>AI Analysis</h3>
                 <div id="prediction-result" class="result-text">Waiting for data...</div>
@@ -45,7 +66,7 @@
                 <h1>Real-Time ECG Monitoring</h1>
                 <div class="time-display" id="clock">00:00:00</div>
             </header>
-            
+
             <div class="chart-container">
                 <canvas id="ecgChart"></canvas>
             </div>
@@ -87,4 +108,5 @@
 
     <script src="/static/js/main.js"></script>
 </body>
+
 </html>

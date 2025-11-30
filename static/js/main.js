@@ -114,8 +114,8 @@ document.getElementById('patient-select').addEventListener('change', async (e) =
     if (id) {
         await fetch('/api/set_patient', {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({id})
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id })
         });
     }
 });
@@ -132,12 +132,12 @@ document.getElementById('btn-save').addEventListener('click', async () => {
     const name = document.getElementById('inp-name').value;
     const age = document.getElementById('inp-age').value;
     const gender = document.getElementById('inp-gender').value;
-    
+
     if (name && age) {
         await fetch('/api/patients', {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({name, age, gender})
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, age, gender })
         });
         modal.classList.add('hidden');
         loadPatients();
@@ -148,7 +148,7 @@ document.getElementById('btn-save').addEventListener('click', async () => {
 setInterval(() => {
     const now = new Date();
     document.getElementById('clock').textContent = now.toLocaleTimeString();
-    
+
     if (startTime) {
         const diff = Math.floor((Date.now() - startTime) / 1000);
         const m = Math.floor(diff / 60).toString().padStart(2, '0');
@@ -159,3 +159,25 @@ setInterval(() => {
 
 // Init
 loadPatients();
+
+// --- DEMO MODE ---
+const demoToggle = document.getElementById('demo-toggle');
+const waveSelector = document.getElementById('wave-selector');
+const waveType = document.getElementById('wave-type');
+
+demoToggle.addEventListener('change', (e) => {
+    socket.emit('toggle_demo', { active: e.target.checked });
+});
+
+waveType.addEventListener('change', (e) => {
+    socket.emit('set_wave_type', { type: e.target.value });
+});
+
+socket.on('demo_status', (data) => {
+    demoToggle.checked = data.active;
+    if (data.active) {
+        waveSelector.classList.remove('hidden');
+    } else {
+        waveSelector.classList.add('hidden');
+    }
+});
