@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroPulse | ECG Monitor</title>
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>NeuroPulse</h2>
+                <div class="status-indicator" id="connection-status">Disconnected</div>
+            </div>
+
+            <div class="patient-section">
+                <h3>Current Patient</h3>
+                <div id="current-patient-card" class="patient-card empty">
+                    <p>No Patient Selected</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <h3>Select Patient</h3>
+                <select id="patient-select">
+                    <option value="">-- Select --</option>
+                </select>
+                <button id="btn-new-patient" class="btn-primary">+ New Patient</button>
+            </div>
+
+            <div class="prediction-box">
+                <h3>AI Analysis</h3>
+                <div id="prediction-result" class="result-text">Waiting for data...</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Real-Time ECG Monitoring</h1>
+                <div class="time-display" id="clock">00:00:00</div>
+            </header>
+            
+            <div class="chart-container">
+                <canvas id="ecgChart"></canvas>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Heart Rate</h4>
+                    <span class="value" id="bpm-value">--</span> <span class="unit">BPM</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Signal Quality</h4>
+                    <span class="value good">Good</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Recording Time</h4>
+                    <span class="value" id="recording-time">00:00</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Patient Modal -->
+    <div id="modal-new-patient" class="modal hidden">
+        <div class="modal-content">
+            <h3>Add New Patient</h3>
+            <input type="text" id="inp-name" placeholder="Full Name">
+            <input type="number" id="inp-age" placeholder="Age">
+            <select id="inp-gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <div class="modal-actions">
+                <button id="btn-cancel" class="btn-secondary">Cancel</button>
+                <button id="btn-save" class="btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
